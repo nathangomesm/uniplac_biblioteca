@@ -1,0 +1,14 @@
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\bin\Debug\net9.0\uniplac_biblioteca.exe
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\bin\Debug\net9.0\uniplac_biblioteca.deps.json
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\bin\Debug\net9.0\uniplac_biblioteca.runtimeconfig.json
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\bin\Debug\net9.0\uniplac_biblioteca.dll
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\bin\Debug\net9.0\uniplac_biblioteca.pdb
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.GeneratedMSBuildEditorConfig.editorconfig
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.AssemblyInfoInputs.cache
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.AssemblyInfo.cs
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.csproj.CoreCompileInputs.cache
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.dll
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\refint\uniplac_biblioteca.dll
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.pdb
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.genruntimeconfig.cache
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\ref\uniplac_biblioteca.dll
