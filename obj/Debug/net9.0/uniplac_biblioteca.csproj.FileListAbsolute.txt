@@ -12,3 +12,4 @@ D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\refint\unipla
 D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.pdb
 D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.genruntimeconfig.cache
 D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\ref\uniplac_biblioteca.dll
+D:\Uniplac\2026.1\dev_sistemas\uniplac_biblioteca\obj\Debug\net9.0\uniplac_biblioteca.sourcelink.json

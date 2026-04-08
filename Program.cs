@@ -4,23 +4,29 @@
 
 internal class Program
 {
-    public List<Leitor> Leitores = new List<Leitor>();
-    public List<Livro> Livros = new List<Livro>();
+    // Listas agora são STATIC. Pertencem ao sistema como um todo.
+    public static List<Leitor> Leitores = new List<Leitor>();
+    public static List<Livro> Livros = new List<Livro>();
 
     public static void Main(string[] args)
     {
-        Program app = new Program();
-
         // - DADOS DE TESTE
-        // adicionando 3 Leitores
-        app.Leitores.Add(new Leitor("João Silva", 25, "11122233344"));
-        app.Leitores.Add(new Leitor("Maria Souza", 30, "55566677788"));
-        app.Leitores.Add(new Leitor("Carlos Eduardo", 18, "99900011122"));
+        // Envolvemos em um try-catch caso alguma regra de negócio das classes barre os dados de teste
+        try
+        {
+            Leitores.Add(new Leitor("João Silva", 25, "11122233344"));
+            Leitores.Add(new Leitor("Maria Souza", 30, "55566677788"));
+            Leitores.Add(new Leitor("Carlos Eduardo", 18, "99900011122"));
 
-        // adicionando 3 Livros
-        app.Livros.Add(new Livro("1984", "O Grande Irmão", "George Orwell", "Cia das Letras", "Distopia", 1949, "Mole", 416));
-        app.Livros.Add(new Livro("O Hobbit", "Lá e de Volta Outra Vez", "J.R.R. Tolkien", "HarperCollins", "Fantasia", 1937, "Dura", 336));
-        app.Livros.Add(new Livro("Duna", "Planeta Deserto", "Frank Herbert", "Aleph", "Ficção Científica", 1965, "Dura", 680));
+            // Adicionado o parâmetro ISBN (o primeiro texto) nos dados de teste
+            Livros.Add(new Livro("978-0451524935", "1984", "O Grande Irmão", "George Orwell", "Cia das Letras", "Distopia", 1949, "Mole", 416));
+            Livros.Add(new Livro("978-0261103283", "O Hobbit", "Lá e de Volta Outra Vez", "J.R.R. Tolkien", "HarperCollins", "Fantasia", 1937, "Dura", 336));
+            Livros.Add(new Livro("978-0441172719", "Duna", "Planeta Deserto", "Frank Herbert", "Aleph", "Ficção Científica", 1965, "Dura", 680));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"\n[ERRO NOS DADOS DE TESTE]: {ex.Message}");
+        }
 
         bool executando = true;
         string opcao;
@@ -51,38 +57,42 @@ internal class Program
                 case "1":
                     {
                         Console.WriteLine("\n-- NOVO LEITOR --");
-
-                        Console.Write("Digite o CPF: ");
-                        string cpf = Console.ReadLine()!;
-
-                        if (app.Leitores.Exists(l => l.Cpf == cpf))
+                        // O Try-Catch escuta os "gritos" de erro (throw) da classe Leitor
+                        try
                         {
-                            Console.WriteLine("\nErro: Já existe um leitor cadastrado com este CPF!");
-                            break;
+                            Console.Write("Digite o CPF: ");
+                            string cpf = Console.ReadLine()!;
+
+                            Console.Write("Digite o nome: ");
+                            string nome = Console.ReadLine()!;
+
+                            Console.Write("Digite a idade: ");
+                            int idade = int.Parse(Console.ReadLine()!); // Alterado para int
+
+                            // Se o Cpf for repetido, ou vazio, a Classe Leitor vai barrar aqui!
+                            Leitor novoLeitor = new Leitor(nome, idade, cpf);
+                            Leitores.Add(novoLeitor);
+
+                            Console.WriteLine("\nLeitor cadastrado com sucesso!");
                         }
-
-                        Console.Write("Digite o nome: ");
-                        string nome = Console.ReadLine()!;
-
-                        Console.Write("Digite a idade: ");
-                        byte idade = byte.Parse(Console.ReadLine()!);
-
-                        Leitor novoLeitor = new Leitor(nome, idade, cpf);
-                        app.Leitores.Add(novoLeitor);
-
-                        Console.WriteLine("\nLeitor cadastrado com sucesso!");
+                        catch (Exception ex)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine($"\nErro ao cadastrar: {ex.Message}");
+                            Console.ResetColor();
+                        }
                     }
                     break;
 
                 case "2":
                     Console.WriteLine("\n-- LISTA DE LEITORES --");
-                    if (app.Leitores.Count == 0)
+                    if (Leitores.Count == 0)
                     {
                         Console.WriteLine("Nenhum leitor cadastrado ainda.");
                     }
                     else
                     {
-                        foreach (Leitor leitorAtual in app.Leitores)
+                        foreach (Leitor leitorAtual in Leitores)
                         {
                             Console.WriteLine($"\n- Nome: {leitorAtual.Nome} | Idade: {leitorAtual.Idade} | CPF: {leitorAtual.Cpf}");
                             if (leitorAtual.LivrosLeitor.Count == 0)
@@ -94,7 +104,7 @@ internal class Program
                                 Console.WriteLine("  > Livros emprestados para este leitor:");
                                 foreach (Livro livroEmprestado in leitorAtual.LivrosLeitor)
                                 {
-                                    Console.WriteLine($"    * {livroEmprestado.Titulo} | {livroEmprestado.SubTitulo} ({livroEmprestado.Escritor})");
+                                    Console.WriteLine($"    * [ISBN: {livroEmprestado.Isbn}] {livroEmprestado.Titulo} | {livroEmprestado.SubTitulo} ({livroEmprestado.Escritor})");
                                 }
                             }
                             Console.WriteLine("-------------------------------------------------");
@@ -103,53 +113,73 @@ internal class Program
                     break;
 
                 case "3":
-                    Console.WriteLine("\n-- NOVO LIVRO --");
-                    Console.Write("Digite o Título: ");
-                    string titulo = Console.ReadLine()!;
-                    Console.Write("Digite a SubTítulo: ");
-                    string subTitulo = Console.ReadLine()!;
-                    Console.Write("Digite o escritor: ");
-                    string escritor = Console.ReadLine()!;
-                    Console.Write("Digite a editora: ");
-                    string editora = Console.ReadLine()!;
-                    Console.Write("Digite o genero: ");
-                    string genero = Console.ReadLine()!;
-                    
-                    int anoPublicacao;
-                    Console.Write("Digite o ano de publicação: ");
-                    while (!int.TryParse(Console.ReadLine(), out anoPublicacao))
                     {
-                        Console.WriteLine("Valor inválido! Por favor, digite apenas números.");
-                        Console.Write("Digite o ano de publicação: ");
-                    }
-                    
-                    Console.Write("Digite o tipo da capa: ");
-                    string tipoDaCapa = Console.ReadLine()!;
-                    
-                    int numeroDePaginas;
-                    Console.Write("Digite o número de páginas: ");
-                    while (!int.TryParse(Console.ReadLine(), out numeroDePaginas))
-                    {
-                        Console.WriteLine("Valor inválido! Por favor, digite apenas números.");
-                        Console.Write("Digite o número de páginas: ");
-                    }
+                        Console.WriteLine("\n-- NOVO LIVRO --");
+                        try
+                        {
+                            Console.Write("Digite o ISBN: ");
+                            string isbn = Console.ReadLine()!;
+                            
+                            Console.Write("Digite o Título: ");
+                            string titulo = Console.ReadLine()!;
+                            
+                            Console.Write("Digite a SubTítulo: ");
+                            string subTitulo = Console.ReadLine()!;
+                            
+                            Console.Write("Digite o escritor: ");
+                            string escritor = Console.ReadLine()!;
+                            
+                            Console.Write("Digite a editora: ");
+                            string editora = Console.ReadLine()!;
+                            
+                            Console.Write("Digite o genero: ");
+                            string genero = Console.ReadLine()!;
+                            
+                            int anoPublicacao;
+                            Console.Write("Digite o ano de publicação (1970 - Atual): ");
+                            while (!int.TryParse(Console.ReadLine(), out anoPublicacao))
+                            {
+                                Console.WriteLine("Valor inválido! Por favor, digite apenas números.");
+                                Console.Write("Digite o ano de publicação: ");
+                            }
+                            
+                            Console.Write("Digite o tipo da capa: ");
+                            string tipoDaCapa = Console.ReadLine()!;
+                            
+                            int numeroDePaginas;
+                            Console.Write("Digite o número de páginas: ");
+                            while (!int.TryParse(Console.ReadLine(), out numeroDePaginas))
+                            {
+                                Console.WriteLine("Valor inválido! Por favor, digite apenas números.");
+                                Console.Write("Digite o número de páginas: ");
+                            }
 
-                    Livro novoLivro = new Livro(titulo, subTitulo, escritor, editora, genero, anoPublicacao, tipoDaCapa, numeroDePaginas);
-                    app.Livros.Add(novoLivro);
-                    Console.WriteLine("\nLivro cadastrado com sucesso!");
+                            // A Classe Livro vai validar as regras (Trim, vazio, negativo)
+                            Livro novoLivro = new Livro(isbn, titulo, subTitulo, escritor, editora, genero, anoPublicacao, tipoDaCapa, numeroDePaginas);
+                            Livros.Add(novoLivro);
+                            
+                            Console.WriteLine("\nLivro cadastrado com sucesso!");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine($"\nErro ao cadastrar livro: {ex.Message}");
+                            Console.ResetColor();
+                        }
+                    }
                     break;
 
                 case "4":
                     Console.WriteLine("\n-- LISTA DE LIVROS --");
-                    if (app.Livros.Count == 0)
+                    if (Livros.Count == 0)
                     {
                         Console.WriteLine("Nenhum livro cadastrado ainda.");
                     }
                     else
                     {
-                        foreach (Livro livroAtual in app.Livros)
+                        foreach (Livro livroAtual in Livros)
                         {
-                            Console.WriteLine($"- Titulo: {livroAtual.Titulo} | SubTitulo: {livroAtual.SubTitulo} | Escritor: {livroAtual.Escritor} | Editora: {livroAtual.Editora} | Gênero: {livroAtual.Genero} | Ano Publicacao: {livroAtual.AnoPublicacao} | Tipo Da Capa: {livroAtual.TipoDaCapa} | Numero De Paginas: {livroAtual.NumeroDePaginas}\n-----------------------------------------------------------------");
+                            Console.WriteLine($"- ISBN: {livroAtual.Isbn} | Titulo: {livroAtual.Titulo} | SubTitulo: {livroAtual.SubTitulo} | Escritor: {livroAtual.Escritor} | Editora: {livroAtual.Editora} | Gênero: {livroAtual.Genero} | Ano: {livroAtual.AnoPublicacao} | Capa: {livroAtual.TipoDaCapa} | Paginas: {livroAtual.NumeroDePaginas}\n-----------------------------------------------------------------");
                         }
                     }
                     break;
@@ -157,18 +187,18 @@ internal class Program
                 case "5":
                     {
                         Console.WriteLine("\n-- EMPRESTAR LIVRO --");
-                        if (app.Leitores.Count == 0 || app.Livros.Count == 0)
+                        if (Leitores.Count == 0 || Livros.Count == 0)
                         {
                             Console.WriteLine("Atenção: Você precisa ter pelo menos 1 Leitor e 1 Livro cadastrados para fazer isso!");
                             break;
                         }
                         Console.Write("Digite o CPF do leitor que vai pegar o livro: ");
                         string cpfBusca = Console.ReadLine()!;
-                        Leitor leitorEncontrado = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitorEncontrado = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         Console.Write("Digite o Título do livro desejado: ");
                         string tituloBusca = Console.ReadLine()!;
-                        Livro livroEncontrado = app.Livros.Find(l => l.Titulo == tituloBusca);
+                        Livro livroEncontrado = Livros.Find(l => l.Titulo == tituloBusca);
 
                         if (leitorEncontrado != null && livroEncontrado != null)
                         {
@@ -185,11 +215,11 @@ internal class Program
                 case "6":
                     {
                         Console.WriteLine("\n-- DEVOLVER LIVRO --");
-                        if (app.Leitores.Count == 0 || app.Livros.Count == 0) { break; }
+                        if (Leitores.Count == 0 || Livros.Count == 0) { break; }
 
                         Console.Write("Digite o CPF do leitor que vai devolver o livro: ");
                         string cpfBusca = Console.ReadLine()!;
-                        Leitor leitorEncontrado = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitorEncontrado = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitorEncontrado != null)
                         {
@@ -211,15 +241,15 @@ internal class Program
                 case "7":
                     {
                         Console.WriteLine("\n-- DOAR LIVRO --");
-                        if (app.Leitores.Count < 2) { break; }
+                        if (Leitores.Count < 2) { break; }
 
                         Console.Write("Digite o CPF do leitor que vai DOAR o livro: ");
                         string cpfOrigem = Console.ReadLine()!;
-                        Leitor leitorOrigem = app.Leitores.Find(l => l.Cpf == cpfOrigem);
+                        Leitor leitorOrigem = Leitores.Find(l => l.Cpf == cpfOrigem);
 
                         Console.Write("Digite o CPF do leitor que vai RECEBER o livro: ");
                         string cpfDestino = Console.ReadLine()!;
-                        Leitor leitorDestino = app.Leitores.Find(l => l.Cpf == cpfDestino);
+                        Leitor leitorDestino = Leitores.Find(l => l.Cpf == cpfDestino);
 
                         if (leitorOrigem != null && leitorDestino != null)
                         {
@@ -244,17 +274,26 @@ internal class Program
                         Console.Write("Digite o CPF do leitor que deseja editar: ");
                         string cpfBusca = Console.ReadLine()!;
                         
-                        Leitor leitorEncontrado = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitorEncontrado = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitorEncontrado != null)
                         {
-                            Console.Write("Digite o novo nome: ");
-                            leitorEncontrado.Nome = Console.ReadLine()!;
+                            try 
+                            {
+                                Console.Write("Digite o novo nome: ");
+                                leitorEncontrado.Nome = Console.ReadLine()!;
 
-                            Console.Write("Digite a nova idade: ");
-                            leitorEncontrado.Idade = byte.Parse(Console.ReadLine()!);
-                            
-                            Console.WriteLine("\nDados do leitor atualizados com sucesso!");
+                                Console.Write("Digite a nova idade: ");
+                                leitorEncontrado.Idade = int.Parse(Console.ReadLine()!);
+                                
+                                Console.WriteLine("\nDados do leitor atualizados com sucesso!");
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine($"\nErro ao editar: {ex.Message}");
+                                Console.ResetColor();
+                            }
                         }
                         else
                         {
@@ -269,7 +308,7 @@ internal class Program
                         Console.Write("Digite o CPF do leitor que deseja excluir: ");
                         string cpfBusca = Console.ReadLine()!;
                         
-                        Leitor leitorEncontrado = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitorEncontrado = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitorEncontrado != null)
                         {
@@ -279,7 +318,7 @@ internal class Program
                             }
                             else
                             {
-                                app.Leitores.Remove(leitorEncontrado);
+                                Leitores.Remove(leitorEncontrado);
                                 Console.WriteLine("\nLeitor removido do sistema com sucesso!");
                             }
                         }
@@ -296,7 +335,7 @@ internal class Program
                         
                         Console.Write("Digite o CPF do leitor: ");
                         string cpfBusca = Console.ReadLine()!;
-                        Leitor leitor = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitor = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitor != null)
                         {
@@ -306,13 +345,22 @@ internal class Program
 
                             if (livro != null)
                             {
-                                Console.Write("Digite o novo Título (ou repita o atual): ");
-                                livro.Titulo = Console.ReadLine()!;
-                                
-                                Console.Write("Digite a nova Editora: ");
-                                livro.Editora = Console.ReadLine()!;
-                                
-                                Console.WriteLine("\nLivro atualizado com sucesso!");
+                                try 
+                                {
+                                    Console.Write("Digite o novo Título (ou repita o atual): ");
+                                    livro.Titulo = Console.ReadLine()!;
+                                    
+                                    Console.Write("Digite a nova Editora: ");
+                                    livro.Editora = Console.ReadLine()!;
+                                    
+                                    Console.WriteLine("\nLivro atualizado com sucesso!");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.ForegroundColor = ConsoleColor.Red;
+                                    Console.WriteLine($"\nErro ao editar livro: {ex.Message}");
+                                    Console.ResetColor();
+                                }
                             }
                             else { Console.WriteLine("\nErro: Livro não encontrado com este leitor."); }
                         }
@@ -326,7 +374,7 @@ internal class Program
                         
                         Console.Write("Digite o CPF do leitor que perdeu o livro: ");
                         string cpfBusca = Console.ReadLine()!;
-                        Leitor leitor = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitor = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitor != null)
                         {
@@ -337,7 +385,7 @@ internal class Program
                             if (livroPerdido != null)
                             {
                                 leitor.RemoverLivro(livroPerdido);
-                                app.Livros.Remove(livroPerdido);
+                                Livros.Remove(livroPerdido);
                                 Console.WriteLine($"\nO livro '{livroPerdido.Titulo}' foi removido do sistema por perda.");
                             }
                             else { Console.WriteLine("\nErro: Livro não encontrado com este leitor."); }
@@ -352,7 +400,7 @@ internal class Program
                         
                         Console.Write("Digite o CPF do leitor: ");
                         string cpfBusca = Console.ReadLine()!;
-                        Leitor leitor = app.Leitores.Find(l => l.Cpf == cpfBusca);
+                        Leitor leitor = Leitores.Find(l => l.Cpf == cpfBusca);
 
                         if (leitor != null)
                         {
@@ -381,7 +429,7 @@ internal class Program
                         string tituloBuscado = Console.ReadLine()!;
                         bool encontrouAlguem = false;
 
-                        foreach (Leitor leitorAtual in app.Leitores)
+                        foreach (Leitor leitorAtual in Leitores)
                         {
                             if (leitorAtual.LivrosLeitor.Exists(l => l.Titulo == tituloBuscado))
                             {
